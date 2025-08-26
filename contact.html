@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — DocuShop Template</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script defer src="assets/js/main.js"></script>
+    <style>
+      .contact-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0 40px; }
+      @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+      .card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fff; }
+      .stack { display: grid; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="notice-bar">
+      <div class="container">
+        <span>Demo store — placeholder content only. Enjoy 10% off your first order when you subscribe.</span>
+        <a href="#learn-more" class="link">Learn more</a>
+      </div>
+    </div>
+    <div class="site-nav-bar">
+      <div class="container">
+        <ul class="menu" id="primary-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main class="container" style="padding:20px 0 40px;">
+      <h1>Contact Us</h1>
+      <div class="contact-grid">
+        <section class="card">
+          <h2>Send a message</h2>
+          <form class="stack" id="contact-form">
+            <label for="name">Name</label>
+            <input id="name" type="text" required />
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+            <label for="topic">Topic</label>
+            <select id="topic">
+              <option>General</option>
+              <option>Orders</option>
+              <option>Support</option>
+            </select>
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" required></textarea>
+            <button class="btn primary" type="submit">Send</button>
+            <span id="contact-note" class="form-note" aria-live="polite"></span>
+          </form>
+        </section>
+        <aside class="card">
+          <h2>Support</h2>
+          <p>Email: support@example.com</p>
+          <p>Phone: +1 (800) 555‑0199</p>
+          <h1>Contact Us</h1>
+          <div class="product-grid">
+            <div class="product-card">
+              <img src="assets/image/contact1.jpg" alt="Contact 1" class="product-img" />
+              <h2 class="product-title">Email Support</h2>
+              <p class="product-desc">Reach us via email for quick responses to your queries and support needs.</p>
+              <button class="quick-review-btn" onclick="openModal('contact1')">Quick Review</button>
+            </div>
+            <div class="product-card">
+              <img src="assets/image/contact2.jpg" alt="Contact 2" class="product-img" />
+              <h2 class="product-title">Live Chat</h2>
+              <p class="product-desc">Use our live chat for instant help and guidance from our team.</p>
+              <button class="quick-review-btn" onclick="openModal('contact2')">Quick Review</button>
+            </div>
+            <div class="product-card">
+              <img src="assets/image/contact3.jpg" alt="Contact 3" class="product-img" />
+              <h2 class="product-title">Phone Call</h2>
+              <p class="product-desc">Call us directly for urgent matters and personalized assistance.</p>
+              <button class="quick-review-btn" onclick="openModal('contact3')">Quick Review</button>
+            </div>
+            <div class="product-card">
+              <img src="assets/image/contact4.jpg" alt="Contact 4" class="product-img" />
+              <h2 class="product-title">Sample Product: Fake Bank Statement</h2>
+              <p class="product-desc">Order a fake bank statement for proof of funds or verification.</p>
+              <button class="quick-review-btn" onclick="openModal('contact4')">Quick Review</button>
+            </div>
+            <div class="product-card">
+              <img src="assets/image/contact5.jpg" alt="Contact 5" class="product-img" />
+              <h2 class="product-title">Sample Product: Novelty Marriage Certificate</h2>
+              <p class="product-desc">Get a novelty marriage certificate for entertainment or replacement.</p>
+              <button class="quick-review-btn" onclick="openModal('contact5')">Quick Review</button>
+            </div>
+          </div>
+          <div id="modal" class="modal" style="display:none;">
+            <div class="modal-content">
+              <span class="close" onclick="closeModal()">&times;</span>
+              <div id="modal-body"></div>
+            </div>
+          </div>
+          <script>
+            function openModal(type) {
+              var body = document.getElementById('modal-body');
+              if(type === 'contact1') {
+                body.innerHTML = '<h2>Email Support</h2><p>Reach us via email for quick responses to your queries and support needs.</p>';
+              } else if(type === 'contact2') {
+                body.innerHTML = '<h2>Live Chat</h2><p>Use our live chat for instant help and guidance from our team.</p>';
+              } else if(type === 'contact3') {
+                body.innerHTML = '<h2>Phone Call</h2><p>Call us directly for urgent matters and personalized assistance.</p>';
+              } else if(type === 'contact4') {
+                body.innerHTML = '<h2>Fake Bank Statement</h2><p>Order a fake bank statement for proof of funds or verification. Customizable and fast delivery.</p>';
+              } else if(type === 'contact5') {
+                body.innerHTML = '<h2>Novelty Marriage Certificate</h2><p>Get a novelty marriage certificate for entertainment or replacement. High quality and authentic look.</p>';
+              }
+              document.getElementById('modal').style.display = 'block';
+            }
+            function closeModal() {
+              document.getElementById('modal').style.display = 'none';
+            }
+          </script>
+    <script>
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          const note = document.getElementById('contact-note');
+          if (note) note.textContent = 'Thanks! We received your message.';
+          contactForm.reset();
+        });
+      }
+    </script>
+  </body>
+</html>
+
+
